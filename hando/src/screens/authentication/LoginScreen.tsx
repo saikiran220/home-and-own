@@ -167,10 +167,10 @@ const LoginScreen = () => {
 
     setLoading(true);
     try {
-      console.log(`[LoginScreen] 🔐 Attempting login for: ${formData.email} (role: ${selectedRole})`);
+      console.log(`[LoginScreen] 🔐 Attempting login for: ${formData.email}`);
       
-      // Call the API login endpoint with role
-      const response = await apiService.login(formData.email, formData.password, selectedRole);
+      // Call the API login endpoint - backend will determine user type from email
+      const response = await apiService.login(formData.email, formData.password);
       
       console.log(`[LoginScreen] 📥 Login response received:`, {
         success: response.success,
@@ -183,23 +183,25 @@ const LoginScreen = () => {
         // Token is automatically stored by apiService.login()
         console.log('[LoginScreen] ✅ Login successful');
         
-        // Navigate directly to home screen based on role
-        if (selectedRole === 'buyer') {
+        // Get user_type from backend response (this is the actual user type from database)
+        const userTypeRaw = response.data?.user?.user_type || response.data?.user_type || selectedRole;
+        const userType = userTypeRaw?.toLowerCase() || 'buyer'; // Normalize to lowercase
+        console.log(`[LoginScreen] 👤 User type from backend: ${userTypeRaw} (normalized: ${userType})`);
+        
+        // Navigate directly to home screen based on ACTUAL user type from database
+        if (userType === 'buyer') {
           console.log('[LoginScreen] 🏠 Navigating to BuyerHome');
           navigation.navigate('BuyerHome');
-        } else if (selectedRole === 'seller') {
-          console.log('[LoginScreen] 🏠 Navigating to SellerHome');
-          navigation.navigate('SellerHome');
-        } else if (selectedRole === 'agent') {
+        } else if (userType === 'seller') {
+          console.log('[LoginScreen] 🏠 Navigating to PropertyUpload');
+          navigation.navigate('PropertyUpload');
+        } else if (userType === 'agent') {
           console.log('[LoginScreen] 🏠 Navigating to AgentHome');
           navigation.navigate('AgentHome');
         } else {
           // Fallback to Success screen for other cases
-          console.log('[LoginScreen] 📋 Navigating to Success screen');
-          navigation.navigate('Success', {
-            role: selectedRole,
-            action: 'login',
-          });
+          console.log(`[LoginScreen] ⚠️ Unknown user type: ${userTypeRaw}, defaulting to BuyerHome`);
+          navigation.navigate('BuyerHome');
         }
       } else {
         // Extract error message from response

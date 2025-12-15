@@ -266,18 +266,13 @@ const RoleSelection = () => {
   };
 
   const handleQuickNavigate = (role: 'buyer' | 'seller' | 'agent') => {
-    try {
-      // Navigate directly to home screen based on role
-      if (role === 'buyer') {
-        navigation.navigate('BuyerHome' as any);
-      } else if (role === 'seller') {
-        navigation.navigate('SellerHome' as any);
-      } else if (role === 'agent') {
-        navigation.navigate('AgentHome' as any);
-      }
-    } catch (e) {
-      console.warn('Navigation failed', e);
-      // Fallback to Login screen if home screens don't exist
+    if (role === 'buyer') {
+      navigation.navigate('BuyerHome');
+    } else if (role === 'seller') {
+      // Navigate to PropertyUploadScreen for sellers
+      navigation.navigate('PropertyUpload');
+    } else if (role === 'agent') {
+      // AgentHome might not exist, fallback to Login
       navigation.navigate('Login', { user_type: role });
     }
   };

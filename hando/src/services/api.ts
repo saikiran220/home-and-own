@@ -119,9 +119,9 @@ class ApiService {
       // Create abort controller for timeout
       const controller = new AbortController();
       const timeoutId = setTimeout(() => {
-        console.warn(`[API] ⏰ Request timeout after 15s for ${url}`);
+        console.warn(`[API] ⏰ Request timeout after 30s for ${url}`);
         controller.abort();
-      }, 15000); // 15 second timeout (reduced to fail faster and show error state)
+      }, 30000); // 30 second timeout (increased to handle slow backend responses)
 
       let response: Response;
       const startTime = Date.now();
@@ -143,7 +143,7 @@ class ApiService {
         // Check if it's an abort error
         if (fetchError.name === 'AbortError' || controller.signal.aborted) {
           throw {
-            message: `Request timeout after ${duration}ms. Backend may not be accessible at ${url}`,
+            message: `Request timeout after ${duration}ms. Backend may not be accessible at ${url}.\n\nTroubleshooting:\n1. Check if backend is running: Run check-backend.ps1\n2. For Android Emulator: Use 10.0.2.2 instead of IP\n3. For Physical Device: Ensure device and computer are on same network\n4. Check Windows Firewall allows port 8000`,
             name: 'TimeoutError',
           } as ApiError;
         }
@@ -269,6 +269,7 @@ class ApiService {
       success: response.success,
       hasData: !!response.data,
       hasToken: !!(response.data?.token || response.data?.access_token),
+      userType: response.data?.user?.user_type || response.data?.user_type,
     });
     
     // Store token if login is successful

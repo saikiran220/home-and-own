@@ -15,12 +15,12 @@ const LOCAL_IP = '192.168.1.120'; // Change this to your machine's IP address
 // Development URLs based on platform
 const getDevelopmentURL = () => {
   if (__DEV__) {
-    // Android Emulator - Try IP first (more reliable), fallback to 10.0.2.2
+    // Android - Use actual IP address (works for both emulator and physical device)
+    // Note: 10.0.2.2 sometimes doesn't work reliably on Windows, so using IP is more reliable
     if (Platform.OS === 'android') {
       // Use actual IP address (works for both emulator and physical device)
-      // If 10.0.2.2 doesn't work, this will
       return `http://${LOCAL_IP}:8000`;
-      // Alternative: Uncomment below to use 10.0.2.2 for emulator only
+      // Alternative: If 10.0.2.2 works better for your setup, uncomment below:
       // return 'http://10.0.2.2:8000';
     }
     // iOS Simulator can use localhost

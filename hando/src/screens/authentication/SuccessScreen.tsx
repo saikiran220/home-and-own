@@ -195,15 +195,17 @@ const SuccessScreen = () => {
   const content = getRoleContent();
 
   const handleContinue = () => {
-    // Navigate to appropriate home screen based on role
-    if (role === 'buyer') {
+    // Navigate to appropriate home screen based on role (normalize case)
+    const normalizedRole = role?.toLowerCase();
+    if (normalizedRole === 'buyer') {
       navigation.navigate('BuyerHome');
-    } else if (role === 'seller') {
-      navigation.navigate('SellerHome');
-    } else if (role === 'agent') {
+    } else if (normalizedRole === 'seller') {
+      navigation.navigate('PropertyUpload');
+    } else if (normalizedRole === 'agent') {
       navigation.navigate('AgentHome');
     } else {
       // Fallback to buyer home for default case
+      console.warn(`[SuccessScreen] Unknown role: ${role}, defaulting to BuyerHome`);
       navigation.navigate('BuyerHome');
     }
   };

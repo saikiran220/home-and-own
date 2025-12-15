@@ -34,6 +34,7 @@ import ChangePasswordScreen from '../screens/mainScreens/buyerScreens/ChangePass
 import PrivacyPolicyScreen from '../screens/mainScreens/buyerScreens/PrivacyPolicyScreen';
 import TermsConditionsScreen from '../screens/mainScreens/buyerScreens/TermsConditionsScreen';
 import HelpSupportScreen from '../screens/mainScreens/buyerScreens/HelpSupportScreen';
+import PropertyUploadScreen from '../screens/mainScreens/sellerScreens/PropertyUploadScreen';
 
 export type RootStackParamList = {
   Splash: undefined;
@@ -45,7 +46,7 @@ export type RootStackParamList = {
   Signup: { user_type?: 'buyer' | 'seller' | 'agent' };
   Success: { role?: 'buyer' | 'seller' | 'agent'; action?: 'login' | 'signup' };
   BuyerHome: undefined;
-  SellerHome: undefined;
+  PropertyUpload: undefined;
   AgentHome: undefined;
   PropertyListing: { listingType?: 'SALE' | 'RENT' };
   PropertyDetail: { propertyId: string };
@@ -72,6 +73,7 @@ export type RootStackParamList = {
   PrivacyPolicy: undefined;
   TermsConditions: undefined;
   HelpSupport: undefined;
+  PropertyUpload: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -118,6 +120,7 @@ const AppNavigator = () => {
         <Stack.Screen name="PrivacyPolicy" component={PrivacyPolicyScreen} />
         <Stack.Screen name="TermsConditions" component={TermsConditionsScreen} />
         <Stack.Screen name="HelpSupport" component={HelpSupportScreen} />
+        <Stack.Screen name="PropertyUpload" component={PropertyUploadScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );
